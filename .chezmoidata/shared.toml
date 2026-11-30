@@ -3,7 +3,7 @@
 
 [appearance]
     theme_name = "Tokyo Night"
-    ghostty_theme = "tokyonight"
+    ghostty_theme = "TokyoNight"
     t3_theme = "tokyo-night"
     zed_theme = "ultraViolet"
     font_family = "JetBrainsMono Nerd Font"
