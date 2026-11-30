@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Re-install when the proto tool pins change.
+# {{ include "dot_proto/dot_prototools" | sha256sum }}
+
+export PROTO_HOME="{{ .chezmoi.homeDir }}/.proto"
+export PATH="${PROTO_HOME}/shims:${PROTO_HOME}/bin:{{ if eq .chezmoi.os "darwin" }}/opt/homebrew/bin:{{ end }}${PATH}"
+
+# Use the global proto config even when chezmoi is invoked from a project.
+proto install jq --config-mode global --yes

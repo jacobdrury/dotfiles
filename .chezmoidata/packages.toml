@@ -1,0 +1,55 @@
+# Arch Linux package lists, installed by run_onchange_before_pacman.sh.tmpl.
+# Mirrors dot_config/homebrew/Brewfile.tmpl. Entries stay unversioned because
+# Arch is rolling and has no lockfile Renovate can update.
+#
+# Skipped on Linux: raycast and rectangle (KDE covers launching and tiling),
+# ardia (no Linux build), and google-chrome (CachyOS ships Firefox). The
+# JetBrains Mono Nerd Font comes from run_onchange_after_install-jetbrains-mono-nerd-font,
+# and jq comes from proto, so neither appears here. agy comes from Google's
+# installer (run_once_after_install-antigravity-cli).
+
+[packages.arch]
+    # Official repositories (core, extra, CachyOS).
+    official = [
+        # Required by configs
+        "zsh",
+        "bat",
+        "chezmoi",
+        "eza",
+        "fd",
+        "fzf",
+        "lf",
+        "neovim",
+        "ripgrep",
+        "starship",
+        "tmux",
+        "zoxide",
+        "direnv",
+        "zed",             # installs /usr/bin/zeditor, linked to ~/.local/bin/zed
+        # Helpers the macOS install gets for free
+        "unzip",
+        "wl-clipboard",    # neovim and tmux clipboard on Wayland
+        "xclip",           # neovim and tmux clipboard on X11
+        # Dev tools
+        "git",
+        "github-cli",
+        "openai-codex",
+        # Apps
+        "ghostty",
+        "discord",
+        "docker",
+        "docker-compose",
+        "docker-buildx",
+    ]
+
+    # AUR, installed with paru.
+    aur = [
+        "proto-bin",
+        "rtk-bin",
+        "claude-code",
+        "cursor-bin",
+        "1password",
+        "1password-cli",
+        "spotify",
+        "t3code-nightly-bin",
+    ]

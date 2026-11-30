@@ -1,0 +1,32 @@
+{{- if and (eq .chezmoi.os "linux") (lookPath "pacman") -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Re-runs when the package lists in .chezmoidata/packages.toml change, because
+# the lists are rendered into this script.
+
+official=(
+{{- range .packages.arch.official }}
+  {{ . | quote }}
+{{- end }}
+)
+
+aur=(
+{{- range .packages.arch.aur }}
+  {{ . | quote }}
+{{- end }}
+)
+
+if ! command -v paru >/dev/null 2>&1; then
+  echo "paru is not installed. CachyOS ships it; on other Arch systems install an AUR helper first." >&2
+  exit 1
+fi
+
+echo "Installing official packages..."
+sudo pacman -S --needed --noconfirm "${official[@]}"
+
+echo "Installing AUR packages..."
+paru -S --needed --noconfirm "${aur[@]}"
+
+echo "Package install complete."
+{{- end -}}

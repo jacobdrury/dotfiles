@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Google's recommended Linux install: a checksum-verified binary in ~/.local/bin.
+# It tracks the latest release and updates itself, so there is no version to
+# pin for Renovate. The installer may add a PATH line to ~/.zshrc, which
+# chezmoi manages. ~/.local/bin is already on PATH, so drop any such line.
+
+export PATH="${HOME}/.local/bin:${PATH}"
+
+if command -v agy >/dev/null 2>&1; then
+  echo "agy already installed ($(agy --version))."
+  exit 0
+fi
+
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+{{- end -}}

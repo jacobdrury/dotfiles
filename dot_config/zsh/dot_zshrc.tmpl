@@ -1,4 +1,6 @@
 {{- $host := index .hosts .chezmoi.hostname -}}
+{{- $fzf_dir := "/usr/share/fzf" -}}
+{{- if eq .chezmoi.os "darwin" }}{{ $fzf_dir = "/opt/homebrew/opt/fzf/shell" }}{{ end -}}
 # =========================================================
 # History
 # =========================================================
@@ -43,10 +45,10 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # lowercase input matche
 # Fuzzy finder
 # =========================================================
 
-# macOS / Homebrew (Apple Silicon)
-if [[ -f /opt/homebrew/opt/fzf/shell/key-bindings.zsh ]]; then
-  source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
-  source /opt/homebrew/opt/fzf/shell/completion.zsh
+# Homebrew on macOS, the fzf package on Arch
+if [[ -f {{ $fzf_dir }}/key-bindings.zsh ]]; then
+  source {{ $fzf_dir }}/key-bindings.zsh
+  source {{ $fzf_dir }}/completion.zsh
 fi
 
 # =========================================================
