@@ -5,7 +5,7 @@ set -euo pipefail
 # renovate: datasource=github-releases depName=ryanoasis/nerd-fonts
 version="v3.5.1"
 url="https://github.com/ryanoasis/nerd-fonts/releases/download/${version}/JetBrainsMono.zip"
-dest="{{ .chezmoi.homeDir }}/Library/Fonts"
+dest="{{ .chezmoi.homeDir }}/{{ if eq .chezmoi.os "darwin" }}Library/Fonts{{ else }}.local/share/fonts{{ end }}"
 
 mkdir -p "${dest}"
 
@@ -19,3 +19,7 @@ unzip -qo "${tmpdir}/JetBrainsMono.zip" -d "${tmpdir}/fonts"
 find "${tmpdir}/fonts" -type f \( -name '*.ttf' -o -name '*.otf' \) -exec cp -f {} "${dest}/" \;
 
 echo "Installed JetBrainsMono Nerd Font ${version} → ${dest}"
+{{- if ne .chezmoi.os "darwin" }}
+
+fc-cache -f "${dest}"
+{{- end }}

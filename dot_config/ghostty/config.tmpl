@@ -16,7 +16,10 @@ window-inherit-working-directory = true
 # Theme
 theme = {{ .appearance.ghostty_theme }}
 
+{{- if eq .chezmoi.os "darwin" }}
+
 # MacOS
 macos-titlebar-style = transparent
 macos-titlebar-proxy-icon = hidden
 macos-auto-secure-input = true
+{{- end }}

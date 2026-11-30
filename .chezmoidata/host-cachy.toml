@@ -1,0 +1,19 @@
+# CachyOS desktop (KDE Plasma, btrfs). Keys must match `hostnamectl hostname`.
+[hosts."gaming-pc"]
+    is_work = false
+    font_size = 14
+    direnv_whitelist = []
+
+[hosts."gaming-pc".git]
+    email = "jacobdrury75@gmail.com"
+    sign_commits = false
+    signing_key = ""
+    rewrite_gitlab_ssh = false
+
+[hosts."gaming-pc".ghostty]
+    window_height = 20
+    window_width = 120
+
+# No T3 preferences are tracked for this host, so chezmoi ignores the T3
+# settings files and the appearance script patches them in place instead.
+[hosts."gaming-pc".t3]

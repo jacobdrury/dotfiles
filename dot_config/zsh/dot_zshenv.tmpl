@@ -43,9 +43,11 @@ export PROTO_TRUSTED_PATHS="$HOME/.t3:$HOME/dev"
 
 typeset -U path PATH
 path=(
+{{- if eq .chezmoi.os "darwin" }}
   /opt/homebrew/bin
   /opt/homebrew/sbin
   /opt/homebrew/opt/curl/bin
+{{- end }}
   "$PROTO_HOME/shims"
   "$PROTO_HOME/bin"
   "$HOME/.cargo/bin"
