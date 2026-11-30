@@ -29,6 +29,17 @@
     },
     {
       "customType": "regex",
+      "description": "Update the jq pin in the global proto config",
+      "managerFilePatterns": [
+        "/(^|/)dot_prototools$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)\\njq = \"(?<currentValue>[^\"]+)\""
+      ],
+      "extractVersionTemplate": "^jq-(?<version>.*)$"
+    },
+    {
+      "customType": "regex",
       "description": "Update # renovate: annotated version pins in chezmoi scripts",
       "managerFilePatterns": [
         "/(^|/)run_onchange_.*\\.tmpl$/"

@@ -2,7 +2,7 @@
 
 Personal [chezmoi](https://www.chezmoi.io/)-managed dotfiles.
 
-## Prerequisites
+## Prerequisites (macOS)
 
 Install these before the first `chezmoi init`:
 
@@ -34,6 +34,30 @@ brew bundle upgrade --file=~/.config/homebrew/Brewfile
 ```
 
 JetBrainsMono Nerd Font is installed automatically on apply via a separate `run_onchange_` script.
+
+## Linux (CachyOS and other Arch systems)
+
+The same repo supports Arch-based Linux. OS differences live in `.chezmoi.os` conditionals, and machine values live in `.chezmoidata/host-*.toml`.
+
+Install these before the first `chezmoi init`:
+
+```sh
+sudo pacman -S --needed git chezmoi
+```
+
+The CachyOS desktop is already in chezmoi data as `gaming-pc` in [`.chezmoidata/host-cachy.toml`](.chezmoidata/host-cachy.toml). For another Linux machine, add a `[hosts."<hostname>"]` entry there, using the output of `hostnamectl hostname`.
+
+Packages are listed in [`.chezmoidata/packages.toml`](.chezmoidata/packages.toml). `run_onchange_before_pacman` installs the official packages with `pacman` and the AUR packages with `paru`, and re-runs when the lists change. `run_onchange_after_configure-linux` sets zsh as the login shell and enables the Docker service.
+
+Differences from macOS:
+
+- No Homebrew. The Brewfile, `trust.json`, and `.zprofile` are ignored on Linux.
+- `/etc/zsh/zshenv` replaces `/etc/zshenv` because Arch's zsh reads the former.
+- The font script installs JetBrainsMono Nerd Font into `~/.local/share/fonts` and refreshes the font cache.
+- Arch installs Zed as `zeditor`, so chezmoi links it to `~/.local/bin/zed`.
+- Raycast and Rectangle are skipped because KDE covers launching and tiling. Ardia has no Linux build, and Chrome is skipped because CachyOS ships Firefox.
+- The Antigravity CLI (`agy`) comes from Google's install script, which is their recommended Linux method, instead of a package.
+- `jq` comes from proto on every OS, pinned in `dot_proto/dot_prototools` with a community plugin.
 
 ## Setup
 

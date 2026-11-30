@@ -3,3 +3,10 @@ go = "1.27.3"
 proto = "0.63.2"
 node = "24.19.0"
 npm = "11.16.0"
+# renovate: datasource=github-releases depName=jqlang/jq
+jq = "1.8.2"
+
+# proto has no built-in jq plugin. This TOML plugin is pinned to a commit and
+# verifies each download against the sha256 file jq publishes with its release.
+[plugins.tools]
+jq = "https://raw.githubusercontent.com/appthrust/proto-toml-plugins/97488f40a5a5ac983aaf6d1bbc3a00640eef2e9f/jq/plugin.toml"
