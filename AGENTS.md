@@ -34,6 +34,7 @@ Prefer pins Renovate can bump. When adding or changing a dependency, choose a Re
 
 ## Do not fake Renovate coverage
 
+- **Arch package lists** in `.chezmoidata/packages.toml` stay unversioned for the same reason as the Brewfile.
 - **Homebrew Brewfile** entries stay unversioned. Homebrew is rolling and has no lockfile Renovate can update; leave `brew` / `cask` lines as package names only.
 - Do not add a version string only as a reinstall/cache-buster if the install command ignores it (for example marketplace plugins that always install latest). Either pin a real artifact Renovate can track, or leave it untracked and document why.
 - Prefer not to tip-track with `git clone` / `git pull` in shell startup when a pinned chezmoi external works.

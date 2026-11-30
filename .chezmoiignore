@@ -9,6 +9,15 @@ dot_config/zed/prompts/
 # installed to /etc via run_onchange script (not into $HOME)
 etc/
 
+{{ if eq .chezmoi.os "darwin" -}}
+# Linux only: zed is installed as zeditor on Arch
+.local/bin/zed
+{{- else -}}
+# macOS only: Homebrew and its shell environment
+.config/homebrew/
+.config/zsh/.zprofile
+{{- end }}
+
 # gh — auth state (may contain oauth tokens)
 .config/gh/hosts.yml
 
