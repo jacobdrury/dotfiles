@@ -9,6 +9,11 @@
     signing_key = ""
     rewrite_gitlab_ssh = false
 
+[hosts."Jacobs-Air".dock]
+    autohide = true
+    autohide_delay = 0
+    mru_spaces = false
+
 [hosts."Jacobs-Air".ghostty]
     window_height = 20
     window_width = 120
