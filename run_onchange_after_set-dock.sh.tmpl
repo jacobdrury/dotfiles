@@ -7,7 +7,9 @@ set -euo pipefail
 # An autohide delay of 0 shows the hidden Dock as soon as the pointer reaches the edge.
 defaults write com.apple.dock autohide -bool {{ $dock.autohide }}
 defaults write com.apple.dock autohide-delay -float {{ $dock.autohide_delay }}
+{{ if hasKey $dock "tilesize" -}}
 defaults write com.apple.dock tilesize -int {{ $dock.tilesize }}
+{{ end -}}
 defaults write com.apple.dock mru-spaces -bool {{ $dock.mru_spaces }}
 killall Dock
 {{- end -}}
