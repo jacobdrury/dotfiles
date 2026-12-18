@@ -14,6 +14,12 @@
     signing_key = "0EA2BDDA6A30D927"
     rewrite_gitlab_ssh = true
 
+[hosts."Pulsar-MacBook-Pro".dock]
+    autohide = true
+    autohide_delay = 0
+    tilesize = 44
+    mru_spaces = false
+
 [hosts."Pulsar-MacBook-Pro".ghostty]
     window_height = 30
     window_width = 154
