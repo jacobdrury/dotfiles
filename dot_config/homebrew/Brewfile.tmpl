@@ -28,7 +28,7 @@ brew "gh"         # GitHub CLI (~/.config/gh)
 brew "git"        # newer than system git
 cask "claude-code" # Claude Code CLI
 cask "codex"      # Codex CLI and T3 Code provider
-cask "cursor"     # editor and coding agent
+cask "grok-build-app" # editor and coding agent, formerly the cursor cask
 cask "antigravity-cli" # Antigravity CLI (agy), Google's Gemini CLI replacement
 {{- if $host.git.sign_commits }}
 brew "gnupg"        # commit signing (gitconfig gpgsign)
@@ -53,7 +53,6 @@ brew "tree"
 brew "unbound"
 brew "unzip"
 brew "watch"
-cask "grok-build-app"
 cask "ngrok"
 cask "yaak"       # API client
 {{- end }}
