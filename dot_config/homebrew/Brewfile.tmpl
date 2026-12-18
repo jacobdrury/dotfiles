@@ -34,6 +34,29 @@ cask "antigravity-cli" # Antigravity CLI (agy), Google's Gemini CLI replacement
 brew "gnupg"        # commit signing (gitconfig gpgsign)
 brew "pinentry-mac" # GUI passphrase prompt for gpg-agent
 {{- end }}
+{{- if $host.is_work }}
+
+# Work
+brew "awscli"     # aws eks get-token in kubeconfigs
+brew "cloudflared"
+brew "coreutils"
+brew "d2"         # diagrams
+brew "fastfetch"
+brew "git-lfs"
+brew "go-task"
+brew "graphviz"
+brew "gzip"
+brew "llvm"
+brew "protobuf"
+brew "shfmt"
+brew "tree"
+brew "unbound"
+brew "unzip"
+brew "watch"
+cask "grok-build-app"
+cask "ngrok"
+cask "yaak"       # API client
+{{- end }}
 
 # =========================================================
 # Apps
