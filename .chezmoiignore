@@ -32,6 +32,12 @@ etc/
 .t3/userdata/keybindings.json
 {{- end }}
 
+{{- if not $host.is_work }}
+# Work only: GitLab over port 443 and FRM/Gen2 agent context
+.ssh
+.codex/AGENTS.override.md
+{{- end }}
+
 # nvim — generated / local / ephemeral
 .config/nvim/lazy-lock.json
 .config/nvim/doc/tags

@@ -1,0 +1,12 @@
+Host gitlab.com
+    HostName altssh.gitlab.com
+    Port 443
+    User git
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_rsa
+    PreferredAuthentications publickey
