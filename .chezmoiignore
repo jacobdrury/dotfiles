@@ -21,6 +21,9 @@ etc/
 # gh — auth state (may contain oauth tokens)
 .config/gh/hosts.yml
 
+{{- if not (hasKey .hosts .chezmoi.hostname) }}
+{{- fail (printf "no [hosts.%q] entry in .chezmoidata; set this machine's hostname or add an entry" .chezmoi.hostname) }}
+{{- end }}
 {{- $host := index .hosts .chezmoi.hostname }}
 {{- if not (hasKey $host.t3 "preferences") }}
 .t3/userdata/settings.json

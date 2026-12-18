@@ -12,6 +12,12 @@ Install these before the first `chezmoi init`:
 
 Everything else is installed by `chezmoi apply` via Homebrew Bundle.
 
+Templates pick machine values by the output of `hostname`, so it must match a `[hosts."<hostname>"]` key in `.chezmoidata/host-*.toml`. To reuse an existing entry on a new Mac, set the name before `chezmoi init`:
+
+```sh
+sudo scutil --set HostName Pulsar-MacBook-Pro
+```
+
 ## Homebrew packages
 
 Packages are declared in [`~/.config/homebrew/Brewfile`](dot_config/homebrew/Brewfile.tmpl), grouped into:
