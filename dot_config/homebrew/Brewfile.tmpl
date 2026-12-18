@@ -30,6 +30,10 @@ cask "claude-code" # Claude Code CLI
 cask "codex"      # Codex CLI and T3 Code provider
 cask "cursor"     # editor and coding agent
 cask "antigravity-cli" # Antigravity CLI (agy), Google's Gemini CLI replacement
+{{- if $host.git.sign_commits }}
+brew "gnupg"        # commit signing (gitconfig gpgsign)
+brew "pinentry-mac" # GUI passphrase prompt for gpg-agent
+{{- end }}
 
 # =========================================================
 # Apps
