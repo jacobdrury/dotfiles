@@ -61,7 +61,7 @@ Differences from macOS:
 - `/etc/zsh/zshenv` replaces `/etc/zshenv` because Arch's zsh reads the former.
 - The font script installs JetBrainsMono Nerd Font into `~/.local/share/fonts` and refreshes the font cache.
 - Arch installs Zed as `zeditor`, so chezmoi links it to `~/.local/bin/zed`.
-- Raycast and Rectangle are skipped because KDE covers launching and tiling. Ardia has no Linux build, and Chrome is skipped because CachyOS ships Firefox.
+- Tinycast and Rectangle are skipped because KDE covers launching and tiling. Ardia has no Linux build, and Chrome is skipped because CachyOS ships Firefox.
 - The Antigravity CLI (`agy`) comes from Google's install script, which is their recommended Linux method, instead of a package.
 - `jq` comes from proto on every OS, pinned in `dot_proto/dot_prototools` with a community plugin.
 
