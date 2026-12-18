@@ -1,0 +1,13 @@
+{{- $host := index .hosts .chezmoi.hostname -}}
+{{- if and (eq .chezmoi.os "darwin") (hasKey $host "dock") -}}
+{{- $dock := $host.dock -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# An autohide delay of 0 shows the hidden Dock as soon as the pointer reaches the edge.
+defaults write com.apple.dock autohide -bool {{ $dock.autohide }}
+defaults write com.apple.dock autohide-delay -float {{ $dock.autohide_delay }}
+defaults write com.apple.dock tilesize -int {{ $dock.tilesize }}
+defaults write com.apple.dock mru-spaces -bool {{ $dock.mru_spaces }}
+killall Dock
+{{- end -}}
