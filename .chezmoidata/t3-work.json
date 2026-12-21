@@ -121,7 +121,6 @@
                 "time": "12:00"
               }
             ],
-            "linkedEnvironmentsEnabled": true,
             "sidebarAutoSettleKeepPullRequests": true,
             "addProjectBaseDirectory": "~/Dev",
             "textGenerationModelSelection": {
@@ -289,6 +288,7 @@
                 "title:truncate"
               ],
               "bottom": [
+                "environment:wide",
                 "terminals",
                 "subagents",
                 "spacer",
@@ -296,7 +296,6 @@
                 "agents"
               ],
               "hidden": [
-                "environment:compact",
                 "branch:wide",
                 "issues"
               ],
@@ -311,36 +310,6 @@
             "sidebarThreadSortOrder": "updated_at",
             "timestampFormat": "locale",
             "voiceMicrophone": "",
-            "voiceMicrophones": [
-              {
-                "kind": "default"
-              },
-              {
-                "kind": "device",
-                "deviceId": "01cc38574add2de57c1baf4bd3c84d0d307c09bae12ee8c5ac3667024c3aea78",
-                "label": "MacBook Pro Microphone (Built-in)"
-              },
-              {
-                "kind": "device",
-                "deviceId": "aee64d3225a368f42682599071d72ca019b85684c5719d83cdba7b6e13d2f2c0",
-                "label": "Scarlett Solo USB (1235:8211)"
-              },
-              {
-                "kind": "device",
-                "deviceId": "0305ed646a3ceb13cfdeddd14c27b8c5ef24c94fd8191e2fe3eb03e8d158775b",
-                "label": "HD Pro Webcam C920 (046d:0892)"
-              },
-              {
-                "kind": "device",
-                "deviceId": "f8bc6dd3139de7954098695b500eed0255053e626513c2edd28e3a3a22f6c801",
-                "label": "MacBook Pro Microphone (Built-in)"
-              },
-              {
-                "kind": "device",
-                "deviceId": "ca9832159f1eb20472c4bbe9eacf5066039216fc7f6014c318049f176e406dd9",
-                "label": "Microsoft Teams Audio Device (Virtual)"
-              }
-            ],
             "voiceShortcutMode": "auto",
             "readAloud": {
               "provider": "off",
