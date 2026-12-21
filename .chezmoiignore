@@ -39,7 +39,6 @@ etc/
 .codex/AGENTS.override.md
 .config/proto
 .config/1Password
-.config/op/plugins/glab.json
 .netrc
 {{- end }}
 
