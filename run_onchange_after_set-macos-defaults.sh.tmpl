@@ -24,6 +24,7 @@ hidutil property --matching '{"VendorID":{{ .vendor_id }},"ProductID":{{ .produc
 {{- end }}
 
 # Reload keyboard shortcuts without logging out, then restart the apps that cache their preferences.
-/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+# activateSettings sometimes crashes. The shortcuts still load at the next login, so carry on.
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u || true
 killall Finder Dock SystemUIServer 2>/dev/null || true
 {{- end -}}
