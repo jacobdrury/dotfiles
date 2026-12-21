@@ -17,3 +17,71 @@
         "#414868", "#f7768e", "#9ece6a", "#e0af68",
         "#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5",
     ]
+
+# Tinycast launcher. Spotlight's Cmd+Space shortcut is turned off under [macos] so Tinycast can take it.
+[tinycast]
+    # Carbon key code 49 is Space, and modifier 256 is Command.
+    toggle_palette_hotkey = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":256}}}'
+    compact_mode = true
+    clipboard_disabled_apps = ["com.apple.keychainaccess", "com.apple.Passwords", "com.1password.1password"]
+
+# macOS preferences, applied by run_onchange_after_set-macos-defaults.
+# Each defaults entry becomes `defaults [-currentHost] write <domain> <key> -<type> <value>`.
+# Values may use $HOME. Only settings that differ from the macOS defaults belong here.
+[macos]
+    defaults = [
+        # Appearance and text
+        { domain = "NSGlobalDomain", key = "AppleInterfaceStyle", type = "string", value = "Dark" },
+        { domain = "NSGlobalDomain", key = "AppleShowAllExtensions", type = "bool", value = true },
+        { domain = "NSGlobalDomain", key = "com.apple.mouse.scaling", type = "float", value = 2 },
+
+        # Trackpad: tap to click
+        { domain = "com.apple.AppleMultitouchTrackpad", key = "Clicking", type = "bool", value = true },
+        { domain = "com.apple.driver.AppleBluetoothMultitouch.trackpad", key = "Clicking", type = "bool", value = true },
+        { domain = "NSGlobalDomain", key = "com.apple.mouse.tapBehavior", type = "int", value = 1, current_host = true },
+
+        # Finder: list view grouped by kind, hidden files, path and status bars, new windows open home
+        { domain = "com.apple.finder", key = "AppleShowAllFiles", type = "bool", value = true },
+        { domain = "com.apple.finder", key = "FXPreferredViewStyle", type = "string", value = "Nlsv" },
+        { domain = "com.apple.finder", key = "FXPreferredGroupBy", type = "string", value = "Kind" },
+        { domain = "com.apple.finder", key = "NewWindowTarget", type = "string", value = "PfHm" },
+        { domain = "com.apple.finder", key = "NewWindowTargetPath", type = "string", value = "file://$HOME/" },
+        { domain = "com.apple.finder", key = "ShowPathbar", type = "bool", value = true },
+        { domain = "com.apple.finder", key = "ShowStatusBar", type = "bool", value = true },
+        { domain = "com.apple.finder", key = "ShowExternalHardDrivesOnDesktop", type = "bool", value = false },
+        { domain = "com.apple.finder", key = "ShowRemovableMediaOnDesktop", type = "bool", value = false },
+
+        # Dock: minimize into the app icon, no recent apps
+        { domain = "com.apple.dock", key = "minimize-to-application", type = "bool", value = true },
+        { domain = "com.apple.dock", key = "show-recents", type = "bool", value = false },
+
+        # Window manager: Rectangle handles tiling, and clicking the wallpaper does not show the desktop
+        { domain = "com.apple.WindowManager", key = "EnableStandardClickToShowDesktop", type = "bool", value = false },
+        { domain = "com.apple.WindowManager", key = "EnableTiledWindowMargins", type = "bool", value = false },
+        { domain = "com.apple.WindowManager", key = "EnableTilingByEdgeDrag", type = "bool", value = false },
+        { domain = "com.apple.WindowManager", key = "EnableTopTilingByEdgeDrag", type = "bool", value = false },
+        { domain = "com.apple.WindowManager", key = "EnableTilingOptionAccelerator", type = "bool", value = false },
+        { domain = "com.apple.WindowManager", key = "StandardHideWidgets", type = "bool", value = true },
+        { domain = "com.apple.WindowManager", key = "StageManagerHideWidgets", type = "bool", value = true },
+
+        # Menu bar, login, and Activity Monitor
+        { domain = "com.apple.controlcenter", key = "BatteryShowPercentage", type = "bool", value = true, current_host = true },
+        { domain = "com.apple.loginwindow", key = "TALLogoutSavesState", type = "bool", value = false },
+        { domain = "com.apple.ActivityMonitor", key = "ShowCategory", type = "int", value = 100 },
+    ]
+
+    # Keyboard shortcuts by symbolic hotkey ID. Parameters are (character, key code, modifier flags).
+    symbolic_hotkeys = [
+        { id = 28, enabled = false },                                 # save the screen as a file
+        { id = 30, enabled = true, parameters = [51, 20, 1179648] }, # copy a selection to the clipboard: Cmd+Shift+3
+        { id = 60, enabled = false },                                 # previous input source: Ctrl+Space
+        { id = 61, enabled = false },                                 # next input source: Ctrl+Option+Space
+        { id = 64, enabled = false },                                 # Spotlight: Cmd+Space, used by Tinycast
+        { id = 65, enabled = false },                                 # Finder search window: Cmd+Option+Space
+    ]
+
+    # External keyboards with PC layouts get Option and Command swapped so Command sits next to the space bar.
+    keyboards = [
+        { name = "8BitDo Retro Keyboard", vendor_id = 11720, product_id = 20993, swap_option_command = true },
+        { name = "Keyboard 0x04d8:0xeed2", vendor_id = 1240, product_id = 61138, swap_option_command = true },
+    ]

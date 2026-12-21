@@ -2,7 +2,7 @@
 {{- if not (hasKey $host.t3 "preferences") -}}
 #!/bin/sh
 
-# jq comes from proto (see run_onchange_after_install-jq).
+# jq comes from proto (see run_onchange_after_install-proto-plugin-tools).
 PATH="$HOME/.proto/shims:$HOME/.proto/bin:$PATH"
 
 settings="$HOME/.t3/userdata/settings.json"

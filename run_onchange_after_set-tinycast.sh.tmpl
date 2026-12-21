@@ -1,0 +1,17 @@
+{{- if eq .chezmoi.os "darwin" -}}
+{{- $t := .tinycast -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+domain=com.abueammar.tinycast
+defaults write "$domain" hotkey.togglePalette -string {{ $t.toggle_palette_hotkey | squote }}
+defaults write "$domain" compactMode -bool {{ $t.compact_mode }}
+defaults write "$domain" clipboardDisabledApps -array{{ range $t.clipboard_disabled_apps }} {{ . | quote }}{{ end }}
+
+# Tinycast reads its hotkey at launch.
+if pgrep -xq Tinycast; then
+    osascript -e 'quit app "Tinycast"'
+    sleep 1
+    open -a Tinycast
+fi
+{{- end -}}
