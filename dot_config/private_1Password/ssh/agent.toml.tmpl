@@ -1,0 +1,8 @@
+{{- $host := index .hosts .chezmoi.hostname -}}
+# Vaults the 1Password SSH agent serves keys from. This replaces the default of the Private vault.
+{{- range $host.onepassword.ssh_key_vaults }}
+
+[[ssh-keys]]
+vault = {{ . | quote }}
+account = {{ $.onepassword.account | quote }}
+{{- end }}

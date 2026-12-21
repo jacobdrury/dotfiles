@@ -1,0 +1,20 @@
+{{- $host := index .hosts .chezmoi.hostname -}}
+{{- if and (hasKey $host "onepassword") (hasKey $host.onepassword "gpg_keys") -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Import each GPG secret key from its 1Password document unless it is already in the keyring.
+import_key() {
+    local fingerprint=$1 vault=$2
+    if gpg --list-secret-keys "$fingerprint" >/dev/null 2>&1; then
+        return
+    fi
+    echo "Importing GPG key ${fingerprint} from 1Password..."
+    op document get "GPG secret key ${fingerprint}" --vault "$vault" --account {{ .onepassword.account | quote }} | gpg --batch --import
+    echo "${fingerprint}:6:" | gpg --import-ownertrust
+}
+
+{{ range $host.onepassword.gpg_keys -}}
+import_key {{ .fingerprint }} {{ .vault | quote }}
+{{ end -}}
+{{- end -}}

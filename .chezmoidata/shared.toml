@@ -1,6 +1,10 @@
 [git]
     name = "Jacob Drury"
 
+# Account that holds the vaults named in each host's onepassword table.
+[onepassword]
+    account = "my.1password.com"
+
 [appearance]
     theme_name = "Tokyo Night"
     ghostty_theme = "TokyoNight"

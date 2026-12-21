@@ -34,10 +34,12 @@ etc/
 {{- end }}
 
 {{- if not $host.is_work }}
-# Work only: GitLab over port 443, FRM/Gen2 agent context, and the glab proto plugin
+# Work only: GitLab over port 443, FRM/Gen2 agent context, the glab proto plugin, and 1Password-backed secrets
 .ssh
 .codex/AGENTS.override.md
 .config/proto
+.config/1Password
+.netrc
 {{- end }}
 
 # nvim — generated / local / ephemeral
