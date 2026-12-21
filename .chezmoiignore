@@ -1,7 +1,6 @@
 README.md
 AGENTS.md
 renovate.json
-dot_config/zed/prompts/
 
 # Repo-local editor settings (not installed into $HOME)
 .zed/**
@@ -27,18 +26,18 @@ etc/
 {{- end }}
 {{- $host := index .hosts .chezmoi.hostname }}
 {{- if not (hasKey $host.t3 "preferences") }}
-.t3/userdata/settings.json
-.t3/userdata/client-settings.json
+# T3 preferences saved for this host only. settings.json and client-settings.json are managed everywhere for the theme and font.
 .t3/userdata/desktop-settings.json
 .t3/userdata/keybindings.json
 {{- end }}
 
 {{- if not $host.is_work }}
-# Work only: GitLab over port 443, FRM/Gen2 agent context, the glab proto plugin, and 1Password-backed secrets
+# Work only: GitLab over port 443, FRM/Gen2 agent context, the glab proto plugin, work shell helpers, and 1Password-backed secrets
 .ssh
 .codex/AGENTS.override.md
 .config/proto
 .config/1Password
+.config/zsh/work.zsh
 .netrc
 {{- end }}
 

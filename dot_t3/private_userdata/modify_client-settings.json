@@ -1,0 +1,6 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* T3 owns this file. chezmoi sets the terminal font on every host, plus the host's saved preferences if it has any. */ -}}
+{{- $host := index .hosts .chezmoi.hostname -}}
+{{- $managed := dict "fontFamilyTerminal" .appearance.font_family "fontSizeTerminal" $host.font_size -}}
+{{- if hasKey $host.t3 "preferences" }}{{ $managed = merge $managed (deepCopy $host.t3.preferences.client_settings) }}{{ end -}}
+{{ includeTemplate "merge-json" (dict "current" .chezmoi.stdin "managed" $managed) -}}
