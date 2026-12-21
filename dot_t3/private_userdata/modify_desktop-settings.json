@@ -1,0 +1,13 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* T3 owns this file and rewrites the window bounds whenever the window moves.
+       Only the keys in the host's desktop_settings are enforced. When they already
+       match, the file passes through unchanged so T3's own key order does not show as drift. */ -}}
+{{- $host := index .hosts .chezmoi.hostname -}}
+{{- $managed := $host.t3.preferences.desktop_settings | fromJson -}}
+{{- $current := dict -}}
+{{- if trim .chezmoi.stdin }}{{ $current = .chezmoi.stdin | fromJson }}{{ end -}}
+{{- $stale := false -}}
+{{- range $key, $value := $managed -}}
+{{- if not (and (hasKey $current $key) (eq (toJson (index $current $key)) (toJson $value))) }}{{ $stale = true }}{{ end -}}
+{{- end -}}
+{{- if $stale }}{{ merge $managed $current | toJson }}{{ else }}{{ .chezmoi.stdin }}{{ end -}}
