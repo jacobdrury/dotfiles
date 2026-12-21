@@ -19,7 +19,12 @@ unzip -qo "${tmpdir}/JetBrainsMono.zip" -d "${tmpdir}/fonts"
 find "${tmpdir}/fonts" -type f \( -name '*.ttf' -o -name '*.otf' \) -exec cp -f {} "${dest}/" \;
 
 echo "Installed JetBrainsMono Nerd Font ${version} → ${dest}"
-{{- if ne .chezmoi.os "darwin" }}
+{{- if eq .chezmoi.os "darwin" }}
+
+# macOS can miss fonts copied in from a script. Restarting its font services
+# makes it rescan the folder. launchd starts them again.
+killall fontworker fontd 2>/dev/null || true
+{{- else }}
 
 fc-cache -f "${dest}"
 {{- end }}
