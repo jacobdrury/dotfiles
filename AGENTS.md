@@ -13,7 +13,7 @@ Prefer pins Renovate can bump. When adding or changing a dependency, choose a Re
 
 ## Prefer these patterns
 
-- **Toolchain versions:** pin in `dot_proto/dot_prototools` (`tool = "x.y.z"`). Renovate's `proto` manager covers this file.
+- **Toolchain versions:** pin in `dot_proto/dot_prototools.tmpl` (`tool = "x.y.z"`). Keep template directives inside TOML comments so Renovate can parse the file. Renovate's `proto` manager covers this file.
 - **Git checkouts** (plugins, TPM, similar): use a `.chezmoiexternal.toml` `git-repo` entry with a full 40-char `revision` SHA. Put the Renovate annotation on the line immediately above the `[...]` section, matching existing externals:
 
   ```toml
