@@ -14,6 +14,16 @@
     signing_key = "0EA2BDDA6A30D927"
     rewrite_gitlab_ssh = true
 
+# 1Password items in the personal account. The SSH agent serves keys from these vaults.
+[hosts."Pulsar-MacBook-Pro".onepassword]
+    ssh_key_vaults = ["Pulsar"]
+    netrc = "op://Pulsar/GitLab netrc"
+    # Each key is a document titled "GPG secret key <fingerprint>".
+    gpg_keys = [
+        { fingerprint = "52A579AE2D4F28A77A92948F0EA2BDDA6A30D927", vault = "Pulsar" },
+        { fingerprint = "CB29B26EDC3F31821F56A78A344FEA17FF2EB0E6", vault = "Private" },
+    ]
+
 [hosts."Pulsar-MacBook-Pro".dock]
     autohide = true
     autohide_delay = 0
