@@ -1,0 +1,16 @@
+{{- /*
+  Overlay .managed (a dict) onto the JSON text in .current and print the result.
+  Keys in .managed win. Every other key, including ones the app adds later, is kept.
+  When nothing would change, .current is printed as is, so the app's own key order
+  and spacing never show up as chezmoi drift.
+  Use from a modify template:
+    {{ includeTemplate "merge-json" (dict "current" .chezmoi.stdin "managed" $managed) }}
+*/ -}}
+{{- $current := dict -}}
+{{- if trim .current }}{{ $current = fromJson .current }}{{ end -}}
+{{- $merged := merge (deepCopy .managed) $current -}}
+{{- if and (trim .current) (eq (toJson $merged) (toJson $current)) -}}
+{{ .current }}
+{{- else -}}
+{{ toJson $merged }}
+{{- end -}}

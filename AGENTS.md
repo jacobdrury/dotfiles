@@ -6,6 +6,16 @@
 - Keep secrets out of chezmoi data. Public identifiers, such as a GPG key ID, are safe to store there.
 - In templates, select the current machine once with `{{ $host := index .hosts .chezmoi.hostname }}` and read machine-specific values from `$host`. Do not add hostname conditionals or role aliases.
 - When adding a host, define every host value required by existing templates so chezmoi's `missingkey=error` validation remains useful.
+- Use a `.chezmoidata/*.json` file, nested the same way, when an app's settings are already JSON. Do not embed JSON as strings in TOML.
+- Mark work-only files in `.chezmoiignore` under `if not $host.is_work`. Use `$host.is_work` inside templates only for work-only lines in a shared file.
+- Put snippets used by more than one template in `.chezmoitemplates/`. Modify templates must call them with `includeTemplate`, because `template` is not available there.
+
+# App-owned files and settings
+
+- When an app also writes a JSON settings file, use a modify template that calls `merge-json` with only the keys chezmoi should enforce. Do not manage the whole file, or every app update and window move shows as drift.
+- For macOS preferences, add entries to `[macos]` in `shared.toml` or the host's tables. Do not add a new script per setting. Only add values that differ from the macOS default.
+- Read secrets with `onepasswordRead` or `op` at apply time. Never commit a secret, even to a private file.
+- Start a `run_` script that applies to only some machines with an OS or host guard, so it renders empty elsewhere. Embed a hash or the applied data in `run_onchange_` scripts so they re-run only when that changes.
 
 # Dependency management (Renovate)
 

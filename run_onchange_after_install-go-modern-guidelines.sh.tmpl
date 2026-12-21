@@ -6,8 +6,7 @@ plugin_version="1.1.1"
 marketplace="goland-codex-marketplace"
 plugin="modern-go-guidelines@${marketplace}"
 
-export PROTO_HOME="{{ .chezmoi.homeDir }}/.proto"
-export PATH="${PROTO_HOME}/shims:${PROTO_HOME}/bin:{{ if eq .chezmoi.os "darwin" }}/opt/homebrew/bin:{{ end }}${PATH}"
+{{ template "proto-env.sh" . }}
 
 # Use the global proto config even when chezmoi is invoked from a project.
 proto install go --config-mode global --yes
