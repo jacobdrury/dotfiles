@@ -8,6 +8,33 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+    // Zed installs these on launch. The theme and icon theme below come from here.
+    "auto_install_extensions": {
+        "authzed": true,
+        "biome": true,
+        "catppuccin-blur": true,
+        "docker-compose": true,
+        "dockerfile": true,
+        "git-firefly": true,
+        "golangci-lint": true,
+        "graphql": true,
+        "html": true,
+        "ini": true,
+        "log": true,
+        "material-icon-theme": true,
+        "nvim-nightfox": true,
+        "proto": true,
+        "r": true,
+        "ruby": true,
+        "sql": true,
+        "sqruff": true,
+        "svelte": true,
+        "tera": true,
+        "tmux": true,
+        "tokyo-night": true,
+        "toml": true,
+        "ultraviolet-theme": true,
+    },
     "ssh_connections": [
         {
             "host": "192.168.1.9",
@@ -40,7 +67,9 @@
         "dock": "left",
     },
     "agent": {
-        "sidebar_side": "right",
+        "threads_sidebar": {
+            "position": "right",
+        },
         "dock": "right",
         "favorite_models": [],
         "model_parameters": [],
@@ -75,7 +104,7 @@
         "tree_view": true,
         "show_count_badge": true,
         "file_icons": true,
-        "folder_icons": true,
+        "folder_indicator": "icon",
         "group_by": "staging"
     },
     "project_panel": {
