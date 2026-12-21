@@ -1,6 +1,6 @@
 {{- /* Rendered from 1Password on each apply. proto's GitLab package plugins read it. */ -}}
 {{- $host := index .hosts .chezmoi.hostname -}}
-{{- $item := $host.onepassword.gitlab_token -}}
+{{- $item := $host.onepassword.gitlab_readonly_token -}}
 machine gitlab.com
     login {{ onepasswordRead (printf "%s/username" $item) .onepassword.account }}
     password {{ onepasswordRead (printf "%s/token" $item) .onepassword.account }}
