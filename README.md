@@ -43,6 +43,27 @@ JetBrainsMono Nerd Font is installed automatically on apply via a separate `run_
 
 Rectangle settings live in [`~/.config/rectangle/RectangleConfig.json`](dot_config/rectangle/RectangleConfig.json). When that file changes, `run_onchange_after_import-rectangle-config` copies it to `~/Library/Application Support/Rectangle/` and restarts Rectangle, which imports it. To update it, export from Rectangle's App Settings tab and replace the file in this repo.
 
+## macOS settings
+
+On macOS, apply runs these scripts when their data changes:
+
+- `run_onchange_after_set-macos-defaults` applies the `[macos]` tables in [`.chezmoidata/shared.toml`](.chezmoidata/shared.toml):
+  - `defaults` covers appearance, tap to click, Finder, Dock behavior, window tiling, and login settings.
+  - `symbolic_hotkeys` covers keyboard shortcuts. Spotlight's Cmd+Space is off so Tinycast can use it, and Cmd+Shift+3 copies a selection to the clipboard.
+  - `keyboards` swaps Option and Command on external PC-layout keyboards, matched by USB vendor and product ID. macOS applies the swap the next time the keyboard connects.
+- `run_onchange_after_set-dock` applies each host's `dock` table: autohide, the autohide delay, and tile size.
+- `run_onchange_after_set-power` runs `sudo pmset -c` with the host's `power.ac` values. Only the work Mac sets them.
+- `run_onchange_after_set-tinycast` applies the `[tinycast]` table: the Cmd+Space hotkey, compact mode, and apps whose clipboard history Tinycast skips.
+
+To capture a new setting, change it in System Settings and find the key with `defaults read <domain>` or by diffing `defaults read` output before and after. Add it to `[macos].defaults` only if it differs from the macOS default.
+
+Some settings stay manual because macOS does not expose them as stable `defaults` keys. These include menu bar icon visibility, Dock app order, and text replacements. The text replacements contain a personal email address and would not belong in this public repo anyway.
+
+## Toolchains
+
+- git-lfs installs on every host, because the global gitconfig requires the LFS filter.
+- On work hosts, `glab` is pinned in the global proto config with the same plugin file the frm repo uses, so it works outside frm. `run_onchange_after_install-proto-plugin-tools` installs it along with `jq`.
+
 ## Linux (CachyOS and other Arch systems)
 
 The same repo supports Arch-based Linux. OS differences live in `.chezmoi.os` conditionals, and machine values live in `.chezmoidata/host-*.toml`.
@@ -65,7 +86,7 @@ Differences from macOS:
 - Arch installs Zed as `zeditor`, so chezmoi links it to `~/.local/bin/zed`.
 - Tinycast and Rectangle are skipped because KDE covers launching and tiling. Ardia has no Linux build, and Chrome is skipped because CachyOS ships Firefox.
 - The Antigravity CLI (`agy`) comes from Google's install script, which is their recommended Linux method, instead of a package.
-- `jq` comes from proto on every OS, pinned in `dot_proto/dot_prototools` with a community plugin.
+- `jq` comes from proto on every OS, pinned in `dot_proto/dot_prototools.tmpl` with a community plugin.
 
 ## Setup
 
