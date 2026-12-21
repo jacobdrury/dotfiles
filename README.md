@@ -64,7 +64,7 @@ Some settings stay manual because macOS does not expose them as stable `defaults
 Work hosts read secrets from the personal 1Password account (`[onepassword].account` in `shared.toml`). Each host's `onepassword` table names the items.
 
 - **SSH:** the 1Password SSH agent holds the key. `~/.config/1Password/ssh/agent.toml` points the agent at the vaults in `ssh_key_vaults`. `~/.ssh/config` sends every host to the agent socket and names the key's public half, which this repo stores, so ssh offers only that key. On a new Mac, turn on Settings › Developer › "Use the SSH agent" in 1Password.
-- **`~/.netrc`:** rendered from the `netrc` item on each apply, because proto's GitLab package plugins read it. The token still lands on disk, but 1Password is the only place it is stored.
+- **`~/.netrc`:** rendered from the `gitlab_token` item on each apply, because proto's GitLab package plugins read it. The token still lands on disk, but 1Password is the only place it is stored.
 - **GPG:** `run_once_after_import-gpg-keys` imports each key in `gpg_keys` from a 1Password document titled `GPG secret key <fingerprint>` and marks it as ultimately trusted. It skips keys already in the keyring.
 
 Templates call `op`, so `chezmoi apply`, `diff`, and `status` ask for Touch ID when 1Password is locked.
