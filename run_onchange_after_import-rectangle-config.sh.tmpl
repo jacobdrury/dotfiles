@@ -1,0 +1,17 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# RectangleConfig.json hash: {{ include "dot_config/rectangle/RectangleConfig.json" | sha256sum }}
+# Rectangle loads this file on its next launch, then renames it with a timestamp so later launches skip it.
+# Rectangle rewrites its plist all the time, so chezmoi seeds the config here instead of managing the plist.
+dir="$HOME/Library/Application Support/Rectangle"
+mkdir -p "$dir"
+cp "$HOME/.config/rectangle/RectangleConfig.json" "$dir/RectangleConfig.json"
+
+if pgrep -xq Rectangle; then
+    osascript -e 'quit app "Rectangle"'
+    sleep 1
+    open -a Rectangle
+fi
+{{- end -}}
