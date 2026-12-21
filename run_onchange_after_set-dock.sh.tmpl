@@ -11,5 +11,15 @@ defaults write com.apple.dock autohide-delay -float {{ $dock.autohide_delay }}
 defaults write com.apple.dock tilesize -int {{ $dock.tilesize }}
 {{ end -}}
 defaults write com.apple.dock mru-spaces -bool {{ $dock.mru_spaces }}
+{{ if hasKey $dock "apps" -}}
+defaults write com.apple.dock persistent-apps -array
+for app in{{ range $dock.apps }} {{ . | quote }}{{ end }}; do
+    if [[ ! -d $app ]]; then
+        echo "Dock: skipping ${app}, which is not installed."
+        continue
+    fi
+    defaults write com.apple.dock persistent-apps -array-add "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>${app}</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>"
+done
+{{ end -}}
 killall Dock
 {{- end -}}

@@ -24,10 +24,15 @@
 
 # Tinycast launcher. Spotlight's Cmd+Space shortcut is turned off under [macos] so Tinycast can take it.
 [tinycast]
-    # Carbon key code 49 is Space, and modifier 256 is Command.
-    toggle_palette_hotkey = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":256}}}'
     compact_mode = true
     clipboard_disabled_apps = ["com.apple.keychainaccess", "com.apple.Passwords", "com.1password.1password"]
+
+    # Each key becomes the hotkey.<key> preference. To capture a new one, set it in Tinycast and read `defaults read com.abueammar.tinycast`.
+    # Carbon modifiers: 256 Command, 512 Shift, 2048 Option, 4096 Control. Key codes: 49 Space, 8 C, 14 E.
+    [tinycast.hotkeys]
+        togglePalette = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":256}}}'                       # Cmd+Space
+        "command:clipboard-history" = '{"combo":{"_0":{"carbonModifiers":4864,"carbonKeyCode":8}}}'      # Ctrl+Shift+Cmd+C
+        "command:search-emoji" = '{"combo":{"_0":{"carbonModifiers":4864,"carbonKeyCode":14}}}'          # Ctrl+Shift+Cmd+E
 
 # macOS preferences, applied by run_onchange_after_set-macos-defaults.
 # Each defaults entry becomes `defaults [-currentHost] write <domain> <key> -<type> <value>`.

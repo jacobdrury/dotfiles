@@ -4,7 +4,9 @@
 set -euo pipefail
 
 domain=com.abueammar.tinycast
-defaults write "$domain" hotkey.togglePalette -string {{ $t.toggle_palette_hotkey | squote }}
+{{- range $key, $combo := $t.hotkeys }}
+defaults write "$domain" {{ printf "hotkey.%s" $key | quote }} -string {{ $combo | squote }}
+{{- end }}
 defaults write "$domain" compactMode -bool {{ $t.compact_mode }}
 defaults write "$domain" clipboardDisabledApps -array{{ range $t.clipboard_disabled_apps }} {{ . | quote }}{{ end }}
 
