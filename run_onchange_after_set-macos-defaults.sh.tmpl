@@ -10,7 +10,8 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add {{ .id }
 {{- end }}
 
 # HID usage codes: 0x7000000E2 is left Option, E3 left Command, E6 right Option, E7 right Command.
-# macOS applies these mappings the next time each keyboard connects.
+# macOS reads the saved mapping at login. hidutil applies it to a keyboard that is already connected.
+swap='[{"HIDKeyboardModifierMappingSrc":0x7000000E2,"HIDKeyboardModifierMappingDst":0x7000000E3},{"HIDKeyboardModifierMappingSrc":0x7000000E3,"HIDKeyboardModifierMappingDst":0x7000000E2},{"HIDKeyboardModifierMappingSrc":0x7000000E6,"HIDKeyboardModifierMappingDst":0x7000000E7},{"HIDKeyboardModifierMappingSrc":0x7000000E7,"HIDKeyboardModifierMappingDst":0x7000000E6}]'
 {{- range .macos.keyboards }}
 {{- if .swap_option_command }}
 defaults -currentHost write -g com.apple.keyboard.modifiermapping.{{ .vendor_id }}-{{ .product_id }}-0 -array \
@@ -18,6 +19,7 @@ defaults -currentHost write -g com.apple.keyboard.modifiermapping.{{ .vendor_id 
     '{ HIDKeyboardModifierMappingSrc = 30064771299; HIDKeyboardModifierMappingDst = 30064771298; }' \
     '{ HIDKeyboardModifierMappingSrc = 30064771302; HIDKeyboardModifierMappingDst = 30064771303; }' \
     '{ HIDKeyboardModifierMappingSrc = 30064771303; HIDKeyboardModifierMappingDst = 30064771302; }'
+hidutil property --matching '{"VendorID":{{ .vendor_id }},"ProductID":{{ .product_id }}}' --set "{\"UserKeyMapping\":${swap}}" >/dev/null
 {{- end }}
 {{- end }}
 
