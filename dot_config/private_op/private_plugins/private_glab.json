@@ -1,0 +1,15 @@
+{
+	"account_id": "EAWC4LXHF5BAFIQQWD74HNAD7U",
+	"entrypoint": [
+		"glab"
+	],
+	"credentials": [
+		{
+			"plugin": "gitlab",
+			"credential_type": "personal_access_token",
+			"usage_id": "personal_access_token",
+			"vault_id": "skyjknvqypfs5tffefcgxo6qbq",
+			"item_id": "nh6jmdbfpykmzxdhky7oovtifm"
+		}
+	]
+}
