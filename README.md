@@ -51,9 +51,9 @@ On macOS, apply runs these scripts when their data changes:
   - `defaults` covers appearance, tap to click, Finder, Dock behavior, window tiling, and login settings.
   - `symbolic_hotkeys` covers keyboard shortcuts. Spotlight's Cmd+Space is off so Tinycast can use it, and Cmd+Shift+3 copies a selection to the clipboard.
   - `keyboards` swaps Option and Command on external PC-layout keyboards, matched by USB vendor and product ID. macOS loads the saved swap at login, and the script also applies it to a connected keyboard right away.
-- `run_onchange_after_set-dock` applies each host's `dock` table: autohide, the autohide delay, and tile size.
+- `run_onchange_after_set-dock` applies each host's `dock` table: autohide, the autohide delay, tile size, and on the work Mac the app order. Apps that are not installed are skipped.
 - `run_onchange_after_set-power` runs `sudo pmset -c` with the host's `power.ac` values. Only the work Mac sets them.
-- `run_onchange_after_set-tinycast` applies the `[tinycast]` table: the Cmd+Space hotkey, compact mode, and apps whose clipboard history Tinycast skips.
+- `run_onchange_after_set-tinycast` applies the `[tinycast]` table: hotkeys for the launcher, clipboard history and emoji, compact mode, and apps whose clipboard history Tinycast skips.
 
 To capture a new setting, change it in System Settings and find the key with `defaults read <domain>` or by diffing `defaults read` output before and after. Add it to `[macos].defaults` only if it differs from the macOS default.
 

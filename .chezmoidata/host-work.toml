@@ -29,6 +29,22 @@
     autohide_delay = 0
     tilesize = 44
     mru_spaces = false
+    # Dock apps, left to right. Apps that are not installed are skipped.
+    apps = [
+        "/Applications/Ardia.app",
+        "/System/Applications/Messages.app",
+        "/Applications/Slack.app",
+        "/Applications/Linear.app",
+        "/Applications/Ghostty.app",
+        "/Applications/Docker.app",
+        "/Applications/Discord.app",
+        "/Applications/1Password.app",
+        "/Applications/AWS VPN Client/AWS VPN Client.app",
+        "/Applications/Microsoft Outlook.app",
+        "/Applications/Zed.app",
+        "/Applications/T3 Code (Nightly).app",
+        "/Applications/Spotify.app",
+    ]
 
 # pmset values on AC power. The work Mac stays docked, so it never sleeps on AC.
 [hosts."Pulsar-MacBook-Pro".power]
