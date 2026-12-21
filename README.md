@@ -66,7 +66,6 @@ Work hosts read secrets from the personal 1Password account (`[onepassword].acco
 - **SSH:** the 1Password SSH agent holds the key. `~/.config/1Password/ssh/agent.toml` points the agent at the vaults in `ssh_key_vaults`. `~/.ssh/config` sends every host to the agent socket and names the key's public half, which this repo stores, so ssh offers only that key. On a new Mac, turn on Settings › Developer › "Use the SSH agent" in 1Password.
 - **`~/.netrc`:** rendered from the `gitlab_token` item on each apply, because proto's GitLab package plugins read it. The token still lands on disk, but 1Password is the only place it is stored.
 - **GPG:** `run_once_after_import-gpg-keys` imports each key in `gpg_keys` from a 1Password document titled `GPG secret key <fingerprint>` and marks it as ultimately trusted. It skips keys already in the keyring.
-
 - **glab:** the 1Password shell plugin wraps `glab` in a shell function that sets `GITLAB_TOKEN` from the same `gitlab_token` item. `~/.config/op/plugins/glab.json` holds the item and vault IDs, and zshrc sources `~/.config/op/plugins.sh`. glab stays signed in with its own token as well, because frm scripts call `glab` outside an interactive shell and `deploy/local/environment/apps/gen2/build.sh` reads `glab config get token`.
 
 Templates call `op`, so `chezmoi apply`, `diff`, and `status` ask for Touch ID when 1Password is locked.
