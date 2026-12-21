@@ -41,6 +41,8 @@ brew bundle upgrade --file=~/.config/homebrew/Brewfile
 
 JetBrainsMono Nerd Font is installed automatically on apply via a separate `run_onchange_` script.
 
+Rectangle settings live in [`~/.config/rectangle/RectangleConfig.json`](dot_config/rectangle/RectangleConfig.json). When that file changes, `run_onchange_after_import-rectangle-config` copies it to `~/Library/Application Support/Rectangle/` and restarts Rectangle, which imports it. To update it, export from Rectangle's App Settings tab and replace the file in this repo.
+
 ## Linux (CachyOS and other Arch systems)
 
 The same repo supports Arch-based Linux. OS differences live in `.chezmoi.os` conditionals, and machine values live in `.chezmoidata/host-*.toml`.
