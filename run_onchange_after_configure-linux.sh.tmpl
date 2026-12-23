@@ -17,4 +17,8 @@ if ! id -nG "${USER}" | tr ' ' '\n' | grep -qx docker; then
   echo "Adding ${USER} to the docker group (log out and back in to apply)..."
   sudo usermod -aG docker "${USER}"
 fi
+
+# T3 Code runs `tailscale serve` as the user, which needs operator permission.
+sudo systemctl enable --now tailscaled.service
+sudo tailscale set --operator="${USER}"
 {{- end -}}

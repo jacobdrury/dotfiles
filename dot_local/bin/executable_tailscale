@@ -1,0 +1,4 @@
+#!/bin/sh
+# The macOS app does not put its CLI on PATH, and T3 Code needs it there.
+# TAILSCALE_BE_CLI stops the binary from trying to open the GUI.
+TAILSCALE_BE_CLI=1 exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"

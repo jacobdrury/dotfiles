@@ -12,7 +12,8 @@ etc/
 # Linux only: zed is installed as zeditor on Arch
 .local/bin/zed
 {{- else -}}
-# macOS only: Homebrew, its shell environment, and Rectangle
+# macOS only: Homebrew, its shell environment, Rectangle, and the Tailscale CLI wrapper
+.local/bin/tailscale
 .config/homebrew/
 .config/rectangle/
 .config/zsh/.zprofile
