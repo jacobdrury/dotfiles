@@ -86,10 +86,10 @@ JetBrainsMono Nerd Font installs from its own `run_onchange_` script.
 
 ## macOS settings
 
-- `run_onchange_after_set-macos-defaults` applies the `[macos]` tables in [`shared.toml`](.chezmoidata/shared.toml):
+- `run_onchange_after_set-macos-defaults` and `run_onchange_after_set-macos-keyboard` apply the `[macos]` tables in [`shared.toml`](.chezmoidata/shared.toml):
   - `defaults` covers appearance, tap to click, Finder, Dock behavior, window tiling, and login settings.
   - `symbolic_hotkeys` covers keyboard shortcuts. Spotlight's Cmd+Space is off so Tinycast can use it, and Cmd+Shift+3 copies a selection to the clipboard.
-  - `keyboards` swaps Option and Command on external PC-layout keyboards, matched by USB vendor and product ID. macOS loads the saved swap at login, and the script also applies it to a connected keyboard right away.
+  - `keyboards` swaps Option and Command on external PC-layout keyboards, matched by USB vendor and product ID. The script asks macOS to reload the saved swap so Command sits next to the space bar.
 - `run_onchange_after_set-dock` applies each host's `dock` table: autohide, the autohide delay, tile size, and the app order if the host lists one. Apps that are not installed are skipped.
 - `run_onchange_after_set-power` runs `sudo pmset -c` with the host's `power.ac` values. Only the work Mac sets them.
 
@@ -100,7 +100,7 @@ Menu bar icon visibility and text replacements stay manual. macOS keeps the menu
 ## App settings
 
 - **Rectangle:** settings live in [`RectangleConfig.json`](dot_config/rectangle/RectangleConfig.json). When it changes, `run_onchange_after_import-rectangle-config` copies it to `~/Library/Application Support/Rectangle/` and restarts Rectangle, which imports it once. To update it, export from Rectangle's App Settings tab and replace the file.
-- **Tinycast:** `run_onchange_after_set-tinycast` applies the `[tinycast]` table: hotkeys for the launcher, clipboard history and emoji, compact mode, and apps whose clipboard history Tinycast skips. To capture a new hotkey, set it in Tinycast and read `defaults read com.abueammar.tinycast`.
+- **Tinycast:** `run_onchange_after_set-tinycast` applies the `[tinycast]` table: hotkeys for the launcher, clipboard history and emoji, compact mode, and apps whose clipboard history Tinycast skips. The local.tinycast LaunchAgent opens Tinycast at login. To capture a new hotkey, set it in Tinycast and read `defaults read com.abueammar.tinycast`.
 - **T3 Code:** T3 owns its settings files and adds keys as it updates. `settings.json`, `client-settings.json`, and `desktop-settings.json` are modify templates that use `merge-json`. chezmoi sets the theme and terminal font on every host, and the work Mac's saved preferences from `t3-work.json`. T3 keeps every other key, such as window bounds. When chezmoi's keys already match, the file is left alone. `keybindings.json` is a plain file on the work Mac.
 
 ## Secrets from 1Password

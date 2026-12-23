@@ -11,9 +11,11 @@ defaults write "$domain" compactMode -bool {{ $t.compact_mode }}
 defaults write "$domain" clipboardDisabledApps -array{{ range $t.clipboard_disabled_apps }} {{ . | quote }}{{ end }}
 
 # Tinycast reads its hotkey at launch.
-if pgrep -xq Tinycast; then
+if pgrep -x Tinycast >/dev/null; then
     osascript -e 'quit app "Tinycast"'
     sleep 1
-    open -a Tinycast
+fi
+if [[ -d /Applications/Tinycast.app ]]; then
+    open -g -a Tinycast
 fi
 {{- end -}}

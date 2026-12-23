@@ -1,0 +1,30 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Convert JSON to a plist so defaults preserves booleans and integers.
+plist() {
+    plutil -convert xml1 -o - - <<< "$1"
+}
+
+{{ range .macos.symbolic_hotkeys -}}
+shortcut='{"enabled":{{ .enabled }}{{ if hasKey . "parameters" }},"value":{"parameters":{{ .parameters | toJson }},"type":"standard"}{{ end }}}'
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add {{ .id }} "$(plist "$shortcut")"
+{{ end }}
+# Swap left and right Option with the corresponding Command key.
+swap='[
+    {"HIDKeyboardModifierMappingSrc":30064771298,"HIDKeyboardModifierMappingDst":30064771299},
+    {"HIDKeyboardModifierMappingSrc":30064771299,"HIDKeyboardModifierMappingDst":30064771298},
+    {"HIDKeyboardModifierMappingSrc":30064771302,"HIDKeyboardModifierMappingDst":30064771303},
+    {"HIDKeyboardModifierMappingSrc":30064771303,"HIDKeyboardModifierMappingDst":30064771302}
+]'
+{{- range .macos.keyboards }}
+{{- if .swap_option_command }}
+defaults -currentHost write -g com.apple.keyboard.modifiermapping.{{ .vendor_id }}-{{ .product_id }}-0 "$(plist "$swap")"
+{{- end }}
+{{- end }}
+
+# Reload shortcuts and modifier keys. A second swap via hidutil would undo this one.
+# activateSettings sometimes crashes. The shortcuts still load at the next login, so carry on.
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u || true
+{{- end -}}

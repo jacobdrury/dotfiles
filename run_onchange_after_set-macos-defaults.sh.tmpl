@@ -5,26 +5,5 @@ set -euo pipefail
 {{ range .macos.defaults -}}
 defaults {{ if hasKey . "current_host" }}-currentHost {{ end }}write {{ .domain }} {{ .key | quote }} -{{ .type }} {{ if eq .type "string" }}{{ .value | quote }}{{ else }}{{ .value }}{{ end }}
 {{ end }}
-{{- range .macos.symbolic_hotkeys }}
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add {{ .id }} '{ enabled = {{ if .enabled }}1{{ else }}0{{ end }};{{ if hasKey . "parameters" }} value = { parameters = ({{ join ", " .parameters }}); type = standard; };{{ end }} }'
-{{- end }}
-
-# HID usage codes: 0x7000000E2 is left Option, E3 left Command, E6 right Option, E7 right Command.
-# macOS reads the saved mapping at login. hidutil applies it to a keyboard that is already connected.
-swap='[{"HIDKeyboardModifierMappingSrc":0x7000000E2,"HIDKeyboardModifierMappingDst":0x7000000E3},{"HIDKeyboardModifierMappingSrc":0x7000000E3,"HIDKeyboardModifierMappingDst":0x7000000E2},{"HIDKeyboardModifierMappingSrc":0x7000000E6,"HIDKeyboardModifierMappingDst":0x7000000E7},{"HIDKeyboardModifierMappingSrc":0x7000000E7,"HIDKeyboardModifierMappingDst":0x7000000E6}]'
-{{- range .macos.keyboards }}
-{{- if .swap_option_command }}
-defaults -currentHost write -g com.apple.keyboard.modifiermapping.{{ .vendor_id }}-{{ .product_id }}-0 -array \
-    '{ HIDKeyboardModifierMappingSrc = 30064771298; HIDKeyboardModifierMappingDst = 30064771299; }' \
-    '{ HIDKeyboardModifierMappingSrc = 30064771299; HIDKeyboardModifierMappingDst = 30064771298; }' \
-    '{ HIDKeyboardModifierMappingSrc = 30064771302; HIDKeyboardModifierMappingDst = 30064771303; }' \
-    '{ HIDKeyboardModifierMappingSrc = 30064771303; HIDKeyboardModifierMappingDst = 30064771302; }'
-hidutil property --matching '{"VendorID":{{ .vendor_id }},"ProductID":{{ .product_id }}}' --set "{\"UserKeyMapping\":${swap}}" >/dev/null
-{{- end }}
-{{- end }}
-
-# Reload keyboard shortcuts without logging out, then restart the apps that cache their preferences.
-# activateSettings sometimes crashes. The shortcuts still load at the next login, so carry on.
-/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u || true
 killall Finder Dock SystemUIServer 2>/dev/null || true
 {{- end -}}
