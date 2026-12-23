@@ -32,6 +32,11 @@ etc/
 .t3/userdata/keybindings.json
 {{- end }}
 
+{{- if $host.is_work }}
+# Personal only: Tailscale breaks DNS while AWS VPN is connected
+.local/bin/tailscale
+{{- end }}
+
 {{- if not $host.is_work }}
 # Work only: GitLab over port 443, FRM/Gen2 agent context, the glab proto plugin, work shell helpers, and 1Password-backed secrets
 .ssh

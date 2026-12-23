@@ -80,8 +80,11 @@ cask "notion"
 cask "tinycast"   # menu bar launcher; updates itself
 cask "rectangle"
 cask "spotify"
-# Tailscale updates itself, so skip machines that already have the app.
+{{ if not $host.is_work -}}
+# Personal only: Tailscale breaks DNS while AWS VPN is connected.
+# It updates itself, so skip machines that already have the app.
 cask "tailscale-app" unless File.directory?("/Applications/Tailscale.app")
+{{ end -}}
 {{ if hasKey $host.t3 "existing_app" -}}
 # Keep an existing T3 Code installation so its updater can continue managing it.
 cask {{ $host.t3.cask | quote }} unless File.directory?({{ $host.t3.existing_app | quote }}) &&
