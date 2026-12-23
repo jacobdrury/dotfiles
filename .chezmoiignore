@@ -13,6 +13,7 @@ etc/
 .local/bin/zed
 {{- else -}}
 # macOS only: Homebrew, its shell environment, Rectangle, and the Tailscale CLI wrapper
+Library/
 .local/bin/tailscale
 .config/homebrew/
 .config/rectangle/
