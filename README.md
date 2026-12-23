@@ -122,7 +122,7 @@ Templates call `op`, so `chezmoi apply`, `diff`, and `status` ask for Touch ID w
 
 ## Linux differences
 
-- `run_onchange_before_pacman` installs the official packages in [`packages.toml`](.chezmoidata/packages.toml) with `pacman` and the AUR packages with `paru`. `run_onchange_after_configure-linux` sets zsh as the login shell and enables the Docker service.
+- `run_onchange_before_pacman` installs the official packages in [`packages.toml`](.chezmoidata/packages.toml) with `pacman` and the AUR packages with `paru`. `run_onchange_after_configure-linux` sets zsh as the login shell, enables the Docker and Tailscale services, and lets the user run `tailscale` without `sudo`. Run `tailscale up` once to sign in.
 - No Homebrew. The Brewfile, `trust.json`, and `.zprofile` are ignored on Linux.
 - `/etc/zsh/zshenv` replaces `/etc/zshenv` because Arch's zsh reads the former.
 - The font script installs JetBrainsMono Nerd Font into `~/.local/share/fonts` and refreshes the font cache.
