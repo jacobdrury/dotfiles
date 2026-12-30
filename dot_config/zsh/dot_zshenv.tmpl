@@ -40,6 +40,12 @@ export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 export PROTO_HOME="$HOME/.proto"
 # Trust .prototools under personal workspaces (PATH-style; covers subdirs).
 export PROTO_TRUSTED_PATHS="$HOME/.t3:$HOME/dev"
+# moonrepo is now Titon, and ghcr.io does not redirect the old plugin images.
+# moon 2.6.10 still pulls plugins from ghcr.io/moonrepo, and so does the proto
+# 0.62.2 it installs for itself. Remove both once the pinned moon defaults to
+# ghcr.io/titon. https://titon.dev/blog/titon-github-rename
+export MOON_BUILTIN_REGISTRY_NAMESPACE=titon
+export PROTO_BUILTIN_REGISTRY_NAMESPACE=titon
 
 typeset -U path PATH
 path=(
