@@ -1,6 +1,13 @@
 README.md
 AGENTS.md
 renovate.json
+.gitignore
+
+# Keep local agent instructions outside the shared dotfiles.
+.codex/AGENTS.override.md
+.config/agents/AGENTS.local.md
+.config/agents/repos
+.config/agents/repos/**
 
 # Repo-local editor settings (not installed into $HOME)
 .zed/**
@@ -41,7 +48,6 @@ Library/
 {{- if not $host.is_work }}
 # Work only: GitLab over port 443, the glab proto plugin, work shell helpers, and 1Password-backed secrets
 .ssh
-.codex/AGENTS.override.md
 .config/proto
 .config/1Password
 .config/zsh/work.zsh

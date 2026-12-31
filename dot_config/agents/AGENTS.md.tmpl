@@ -82,3 +82,8 @@ standard tools when exact compatibility is required.
 ## SQL
 
 Use lowercase unless it will cause a syntax error.
+{{- $local := joinPath .chezmoi.homeDir ".config/agents/AGENTS.local.md" }}
+{{- if stat $local }}
+
+{{ include $local | trimSuffix "\n" }}
+{{- end }}

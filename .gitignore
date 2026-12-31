@@ -1,0 +1,11 @@
+# Keep local agent instructions out of Git, including chezmoi templates.
+AGENTS.override.md
+*_AGENTS.override.md
+AGENTS.override.md.*
+*_AGENTS.override.md.*
+AGENTS.local.md
+*_AGENTS.local.md
+AGENTS.local.md.*
+*_AGENTS.local.md.*
+/dot_config/agents/repos/
+/dot_config/agents/private_repos/
