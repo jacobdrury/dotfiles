@@ -3,6 +3,16 @@ AGENTS.md
 renovate.json
 .gitignore
 
+# Keep private files and local profile state out of the public profile.
+.ssh
+.ssh/**
+.config/zsh/work.zsh
+.t3/userdata/keybindings.json
+.local/share/chezmoi-work
+.local/share/chezmoi-work/**
+.config/chezmoi
+.config/chezmoi/**
+
 # Keep local agent instructions outside the shared dotfiles.
 .codex/AGENTS.override.md
 .config/agents/AGENTS.local.md
@@ -34,10 +44,9 @@ Library/
 {{- fail (printf "no [hosts.%q] entry in .chezmoidata; set this machine's hostname or add an entry" .chezmoi.hostname) }}
 {{- end }}
 {{- $host := index .hosts .chezmoi.hostname }}
-{{- if not (hasKey $host.t3 "preferences") }}
+{{- if not (includeTemplate "t3-preferences" . | fromJson) }}
 # T3 preferences saved for this host only. settings.json and client-settings.json are managed everywhere for the theme and font.
 .t3/userdata/desktop-settings.json
-.t3/userdata/keybindings.json
 {{- end }}
 
 {{- if $host.is_work }}
@@ -46,11 +55,10 @@ Library/
 {{- end }}
 
 {{- if not $host.is_work }}
-# Work only: GitLab over port 443, the glab proto plugin, work shell helpers, and 1Password-backed secrets
-.ssh
+# Work profile command, glab plugin and 1Password secrets
+.local/bin/cw
 .config/proto
 .config/1Password
-.config/zsh/work.zsh
 .netrc
 {{- end }}
 

@@ -27,13 +27,29 @@ Full pattern list with stable rule ids: `~/.agents/unslop.md`.
 
 ## Dotfiles and chezmoi
 
-I manage dotfiles with chezmoi. Before editing a dotfile, agent instruction file,
-skill, or other personal configuration, use `chezmoi source-path <path>` to check
-whether chezmoi manages it. For managed files, read the source repository's
-`AGENTS.md` and edit the chezmoi source. Merge any destination-only changes into
-the source first. Review `chezmoi diff`, then apply only the affected paths with
-`chezmoi apply <path>`. Verify the deployed files match the source. Follow this
-workflow automatically without waiting for a reminder.
+Edit dotfiles, agent instructions, skills and settings in their chezmoi source.
+Never edit a managed destination directly. Follow this workflow automatically.
+
+1. Check the exact file with `chezmoi source-path <path>` (public). On a work
+   machine also run `~/.local/bin/cw source-path <path>` (private). The latter
+   works without shell aliases. Only "not managed" rules out a profile.
+   Resolve errors or conflicting owners before writing.
+2. Read the owning checkout's `AGENTS.md`. Use that profile's `diff <path>`
+   to find destination-only edits and merge them into the source first.
+   For generated files, follow the template to the data or fragment that
+   supplies the setting. Never copy a rendered file into the public repo.
+3. Keep shared defaults in `~/.local/share/chezmoi`. Keep work host data,
+   company instructions, aliases and project settings in
+   `~/.local/share/chezmoi-work`, even when a public template reads them.
+   For new files, check existing ownership conventions and ignore rules.
+   If the private profile is missing, keep work content out of public Git.
+   Keep credentials and app sessions out of both repos.
+4. Review the owning profile's `diff <path>`, then `apply <path>` and
+   `verify <path>` for just the affected files. Apply private inputs first.
+   Run `chezmoi init` after work host data changes. Review, apply and verify
+   dependent shared targets with `chezmoi`. For example, after applying
+   `~/.config/agents/AGENTS.local.md` with `cw`, refresh
+   `~/.config/agents/AGENTS.md` with `chezmoi`.
 
 ## Programming language
 

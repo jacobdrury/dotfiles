@@ -1,4 +1,4 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* T3 owns this file and rewrites the window bounds whenever the window moves. chezmoi sets only the host's saved keys. */ -}}
-{{- $host := index .hosts .chezmoi.hostname -}}
-{{ includeTemplate "merge-json" (dict "current" .chezmoi.stdin "managed" $host.t3.preferences.desktop_settings) -}}
+{{- $preferences := includeTemplate "t3-preferences" . | fromJson -}}
+{{ includeTemplate "merge-json" (dict "current" .chezmoi.stdin "managed" $preferences.desktop_settings) -}}

@@ -1,0 +1,9 @@
+{{- /* Keep JSON null values out of the TOML config. */ -}}
+{{- $host := index .hosts .chezmoi.hostname -}}
+{{- if $host.is_work -}}
+  {{- $path := joinPath .chezmoi.homeDir ".local/share/chezmoi-work/.chezmoidata/t3-work.json" -}}
+  {{- $work := include $path | fromJson -}}
+  {{- (index $work.hosts .chezmoi.hostname).t3.preferences | toJson -}}
+{{- else -}}
+  {{- get $host.t3 "preferences" | default dict | toJson -}}
+{{- end -}}

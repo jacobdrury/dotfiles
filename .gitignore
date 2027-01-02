@@ -9,3 +9,14 @@ AGENTS.local.md.*
 *_AGENTS.local.md.*
 /dot_config/agents/repos/
 /dot_config/agents/private_repos/
+
+# Keep private host data, SSH files, and local profile state out of Git.
+/.chezmoidata/host-work.toml*
+/.chezmoidata/t3-work.json*
+/*dot_ssh/
+/*dot_config/*zsh/*work.zsh*
+/*dot_config/*chezmoi/
+/*dot_local/*share/*chezmoi-work/
+/*dot_t3/*userdata/*keybindings.json*
+/*dot_config/*agents/AGENTS.md
+/*dot_config/*agents/private_AGENTS.md

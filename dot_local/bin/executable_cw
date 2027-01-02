@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+work="$HOME/.local/share/chezmoi-work"
+config="$HOME/.config/chezmoi/work.toml"
+if [ ! -e "$work/.git" ] || [ ! -f "$work/.chezmoidata/host-work.toml" ] || [ ! -f "$config" ]; then
+    echo "Initialize the private chezmoi checkout and config first. See the dotfiles README." >&2
+    exit 1
+fi
+exec chezmoi -S "$work" -c "$config" \
+    --persistent-state "$HOME/.config/chezmoi/work-state.boltdb" "$@"

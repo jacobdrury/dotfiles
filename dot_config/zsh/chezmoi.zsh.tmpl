@@ -1,0 +1,34 @@
+{{- $host := index .hosts .chezmoi.hostname -}}
+alias c="chezmoi"
+alias ce="chezmoi edit"
+
+cup() {
+{{- if $host.is_work }}
+    local work="$HOME/.local/share/chezmoi-work"
+    if [[ ! -e "$work/.git" ]]; then
+        print -u2 -- "Missing work checkout at $work"
+        return 1
+    fi
+    git -C "$work" pull --ff-only || return
+    if [[ ! -f "$work/.chezmoidata/host-work.toml" || ! -f "$work/.chezmoidata/t3-work.json" ]]; then
+        print -u2 -- "Missing work data in $work/.chezmoidata"
+        return 1
+    fi
+    cw init && cw apply || return
+{{- end }}
+    git -C "$HOME/.local/share/chezmoi" pull --ff-only &&
+        chezmoi init &&
+        chezmoi apply
+}
+
+_chezmoi_both() {
+    local result=0
+{{- if $host.is_work }}
+    cw "$@" || result=$?
+{{- end }}
+    chezmoi "$@" || return
+    return "$result"
+}
+
+cdiff() { _chezmoi_both diff "$@" }
+cdoctor() { _chezmoi_both doctor "$@" }

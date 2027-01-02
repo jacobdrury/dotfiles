@@ -1,13 +1,14 @@
 # Chezmoi data conventions
 
-- For changes to managed files, edit the chezmoi source in this repository. Do not edit the deployed destination directly. Inspect with `chezmoi diff` and apply from the repository after updating the source; merge any destination-only edits into the source first.
+- This checkout is public. Check `chezmoi source-path <path>` and, on work machines, `~/.local/bin/cw source-path <path>` before editing. Use the owning profile to review the diff, merge local changes into the source, then apply and verify the affected paths.
+- Keep company data, work host settings, project preferences and private agent instructions in `~/.local/share/chezmoi-work`. Public templates can read those inputs. Never commit the rendered output or private checkout URL here.
 - Put values shared by every machine in `.chezmoidata/shared.toml`.
-- Put machine-specific values in `.chezmoidata/host-<label>.toml`, nested under `[hosts."<hostname>"]`.
+- Put personal machine values in `.chezmoidata/host-<label>.toml`, nested under `[hosts."<hostname>"]`.
 - Keep secrets out of chezmoi data. Public identifiers, such as a GPG key ID, are safe to store there.
 - In templates, select the current machine once with `{{ $host := index .hosts .chezmoi.hostname }}` and read machine-specific values from `$host`. Do not add hostname conditionals or role aliases.
 - When adding a host, define every host value required by existing templates so chezmoi's `missingkey=error` validation remains useful.
 - Use a `.chezmoidata/*.json` file, nested the same way, when an app's settings are already JSON. Do not embed JSON as strings in TOML.
-- Mark work-only files in `.chezmoiignore` under `if not $host.is_work`. Use `$host.is_work` inside templates only for work-only lines in a shared file.
+- Mark generic work tools in `.chezmoiignore` under `if not $host.is_work`. Use `$host.is_work` inside templates only for work-only lines in a shared file.
 - Put snippets used by more than one template in `.chezmoitemplates/`. Modify templates must call them with `includeTemplate`, because `template` is not available there.
 
 # App-owned files and settings
