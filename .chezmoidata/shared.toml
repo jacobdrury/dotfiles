@@ -82,7 +82,8 @@
     # Keyboard shortcuts by symbolic hotkey ID. Parameters are (character, key code, modifier flags).
     symbolic_hotkeys = [
         { id = 28, enabled = false },                                 # save the screen as a file
-        { id = 30, enabled = true, parameters = [51, 20, 1179648] }, # copy a selection to the clipboard: Cmd+Shift+3
+        { id = 30, enabled = true, parameters = [51, 20, 1179648] }, # save a selection to a file: Cmd+Shift+3
+        { id = 31, enabled = true, parameters = [52, 21, 1179648] }, # copy a selection to the clipboard: Cmd+Shift+4
         { id = 60, enabled = false },                                 # previous input source: Ctrl+Space
         { id = 61, enabled = false },                                 # next input source: Ctrl+Option+Space
         { id = 64, enabled = false },                                 # Spotlight: Cmd+Space, used by Tinycast
