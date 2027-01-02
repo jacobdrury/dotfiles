@@ -1,10 +1,23 @@
 {{- $host := index .hosts .chezmoi.hostname -}}
 {{- $git := $host.git -}}
+{{- $sshKey := get $git "ssh_signing_key" -}}
+{{- $keyPath := joinPath .chezmoi.homeDir $sshKey -}}
 [user]
 	name = {{ .git.name }}
 	email = {{ $git.email }}
-{{- with $git.signing_key }}
-	signingkey = {{ . }}
+{{- if and (eq .chezmoi.os "darwin") $sshKey
+	(eq (get (stat $keyPath | default dict) "type") "file")
+	(eq (get (stat (print $keyPath ".pub") | default dict) "type") "file") }}
+	signingkey = ~/{{ $sshKey }}.pub
+
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers
+	program = {{ joinPath .chezmoi.homeDir ".local/bin/git-ssh-sign" | quote }}
+{{- else if $git.signing_key }}
+	signingkey = {{ $git.signing_key }}
 {{- end }}
 
 {{- if $git.rewrite_gitlab_ssh }}

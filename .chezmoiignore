@@ -6,6 +6,8 @@ renovate.json
 # Keep private files and local profile state out of the public profile.
 .ssh
 .ssh/**
+.config/git/allowed_signers
+.local/bin/git-ssh-sign
 .config/zsh/work.zsh
 .config/zsh/work
 .config/zsh/work/**

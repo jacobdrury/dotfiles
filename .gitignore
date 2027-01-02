@@ -14,6 +14,8 @@ AGENTS.local.md.*
 /.chezmoidata/host-work.toml*
 /.chezmoidata/t3-work.json*
 /*dot_ssh/
+/*dot_config/*git/*allowed_signers*
+/*dot_local/*bin/*git-ssh-sign*
 /*dot_config/*zsh/*work.zsh*
 /*dot_config/*zsh/work/
 /*dot_config/*zsh/*_work/
