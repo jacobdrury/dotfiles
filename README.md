@@ -7,8 +7,9 @@ Personal [chezmoi](https://www.chezmoi.io/)-managed dotfiles for macOS and Arch 
 The public profile lives in `~/.local/share/chezmoi`. Personal machines use it
 alone. The private work checkout lives in `~/.local/share/chezmoi-work` and
 owns the work host data, T3 preferences, SSH config and public key,
-`~/.config/zsh/work.zsh`, and local agent instructions. Each profile uses its own
-config and state file under `~/.config/chezmoi`.
+`~/.config/zsh/work.zsh`, the commands in `~/.config/zsh/work/`, and local agent
+instructions. Each profile uses its own config and state file under
+`~/.config/chezmoi`.
 
 Templates select the current machine by hostname. The personal Mac uses
 [`host-air.toml`](.chezmoidata/host-air.toml) for `Jacobs-Air`. The CachyOS

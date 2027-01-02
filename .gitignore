@@ -15,6 +15,8 @@ AGENTS.local.md.*
 /.chezmoidata/t3-work.json*
 /*dot_ssh/
 /*dot_config/*zsh/*work.zsh*
+/*dot_config/*zsh/work/
+/*dot_config/*zsh/*_work/
 /*dot_config/*chezmoi/
 /*dot_local/*share/*chezmoi-work/
 /*dot_t3/*userdata/*keybindings.json*

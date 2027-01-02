@@ -7,6 +7,8 @@ renovate.json
 .ssh
 .ssh/**
 .config/zsh/work.zsh
+.config/zsh/work
+.config/zsh/work/**
 .t3/userdata/keybindings.json
 .local/share/chezmoi-work
 .local/share/chezmoi-work/**
